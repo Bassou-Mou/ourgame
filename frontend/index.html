@@ -33,15 +33,11 @@
             <p>ID Joueur : <span id="displayId">...</span></p>
         </div>
 
-        <p style="margin-bottom: 20px;">Le backend est connecté et votre session est active.</p>
-        
         <button id="logoutBtn" style="background: #555;">Quitter la partie</button>
     </div>
 
     <script type="module">
         import auth from './js/auth.js';
-
-        // Vérification de l'authentification
         auth.checkAuth();
 
         const user = auth.getUser();

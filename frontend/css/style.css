@@ -1,0 +1,177 @@
+@font-face {
+    font-family: 'AmongUs';
+    src: url('https://fonts.cdnfonts.com/s/76144/AmongUs-Regular.woff') format('woff');
+}
+
+:root {
+    --bg-color: #000000;
+    --primary-red: #C51111;
+    --secondary-blue: #44D3F4;
+    --text-white: #FFFFFF;
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --error-red: #FF4D4D;
+    --success-green: #4DFF4D;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color) url('../assets/space_background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-white);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 4px solid var(--text-white);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+.character-img {
+    width: 80px;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-family: 'AmongUs', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--secondary-blue);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid var(--text-white);
+    background: var(--input-bg);
+    color: var(--text-white);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--secondary-blue);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary-red);
+    color: var(--text-white);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.3s;
+    margin-top: 1rem;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: #a00e0e;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+.links {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.links a {
+    color: var(--secondary-blue);
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+#message {
+    margin-top: 1rem;
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+    font-weight: bold;
+}
+
+.error {
+    background: rgba(255, 77, 77, 0.2);
+    color: var(--error-red);
+    border: 1px solid var(--error-red);
+    display: block !important;
+}
+
+.success {
+    background: rgba(77, 255, 77, 0.2);
+    color: var(--success-green);
+    border: 1px solid var(--success-green);
+    display: block !important;
+}
+
+/* Loading Spinner */
+.loader {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #FFF;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
