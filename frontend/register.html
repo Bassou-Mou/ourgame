@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Among Us - Inscription</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <img src="assets/red_character.png" alt="Among Us Character" class="character-img">
+        <h1>Inscription</h1>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" name="username" required placeholder="Pseudo unique">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="crewmate@n7.fr">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+            
+            <button type="submit" id="submitBtn">
+                Rejoindre l'équipage
+                <span id="loader" class="loader" style="display:none"></span>
+            </button>
+        </form>
+
+        <div id="message"></div>
+
+        <div class="links">
+            Déjà un compte ? <a href="login.html">Se connecter</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import api from './js/api.js';
+        import auth from './js/auth.js';
+
+        const registerForm = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loader = document.getElementById('loader');
+        const messageDiv = document.getElementById('message');
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Simple frontend validation
+            if (password.length < 6) {
+                messageDiv.textContent = "Le mot de passe doit faire au moins 6 caractères.";
+                messageDiv.className = 'error';
+                return;
+            }
+
+            // Reset UI
+            messageDiv.className = '';
+            messageDiv.style.display = 'none';
+            submitBtn.disabled = true;
+            loader.style.display = 'inline-block';
+
+            try {
+                const data = await api.register(username, email, password);
+                auth.saveSession(data);
+                
+                messageDiv.textContent = "Compte créé ! Préparation du décollage...";
+                messageDiv.className = 'success';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (error) {
+                messageDiv.textContent = error.message;
+                messageDiv.className = 'error';
+                submitBtn.disabled = false;
+                loader.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

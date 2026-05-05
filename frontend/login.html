@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Among Us - Connexion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <img src="assets/red_character.png" alt="Among Us Character" class="character-img">
+        <h1>Connexion</h1>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" name="username" required placeholder="Entrez votre pseudo">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
+            </div>
+            
+            <button type="submit" id="submitBtn">
+                Entrer dans le vaisseau
+                <span id="loader" class="loader" style="display:none"></span>
+            </button>
+        </form>
+
+        <div id="message"></div>
+
+        <div class="links">
+            Pas encore de compte ? <a href="register.html">S'inscrire</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import api from './js/api.js';
+        import auth from './js/auth.js';
+
+        const loginForm = document.getElementById('loginForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loader = document.getElementById('loader');
+        const messageDiv = document.getElementById('message');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Reset UI
+            messageDiv.className = '';
+            messageDiv.style.display = 'none';
+            submitBtn.disabled = true;
+            loader.style.display = 'inline-block';
+
+            try {
+                const data = await api.login(username, password);
+                auth.saveSession(data);
+                
+                messageDiv.textContent = "Connexion réussie ! Bienvenue à bord.";
+                messageDiv.className = 'success';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html'; // Redirection vers le jeu
+                }, 1500);
+
+            } catch (error) {
+                messageDiv.textContent = error.message;
+                messageDiv.className = 'error';
+                submitBtn.disabled = false;
+                loader.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

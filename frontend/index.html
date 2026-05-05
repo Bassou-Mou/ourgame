@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Among Us - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .user-info {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            text-align: left;
+        }
+        .user-info p {
+            margin: 5px 0;
+        }
+        .user-info span {
+            color: var(--secondary-blue);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="assets/red_character.png" alt="Among Us Character" class="character-img">
+        <h1>Tableau de Bord</h1>
+        
+        <div class="user-info" id="userInfo">
+            <p>Bienvenue, <span id="displayUsername">...</span> !</p>
+            <p>Email : <span id="displayEmail">...</span></p>
+            <p>ID Joueur : <span id="displayId">...</span></p>
+        </div>
+
+        <p style="margin-bottom: 20px;">Le backend est connecté et votre session est active.</p>
+        
+        <button id="logoutBtn" style="background: #555;">Quitter la partie</button>
+    </div>
+
+    <script type="module">
+        import auth from './js/auth.js';
+
+        // Vérification de l'authentification
+        auth.checkAuth();
+
+        const user = auth.getUser();
+        if (user) {
+            document.getElementById('displayUsername').textContent = user.username;
+            document.getElementById('displayEmail').textContent = user.email;
+            document.getElementById('displayId').textContent = user.id;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            auth.logout();
+        });
+    </script>
+</body>
+</html>
