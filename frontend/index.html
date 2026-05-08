@@ -32,7 +32,7 @@
             <p>Email : <span id="displayEmail">...</span></p>
             <p>ID Joueur : <span id="displayId">...</span></p>
         </div>
-
+        <button id="joinGameBtn" style="background: #555;">Rejoindre la partie</button>
         <button id="logoutBtn" style="background: #555;">Quitter la partie</button>
     </div>
 
@@ -46,6 +46,10 @@
             document.getElementById('displayEmail').textContent = user.email;
             document.getElementById('displayId').textContent = user.id;
         }
+
+        document.getElementById('joinGameBtn').addEventListener('click', () => {
+            window.location.href = 'partie.html';
+        });
 
         document.getElementById('logoutBtn').addEventListener('click', () => {
             auth.logout();
